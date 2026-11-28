@@ -1,0 +1,67 @@
+.weather-card {
+  font-family: Arial, Helvetica, sans-serif;
+  max-width: 340px;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #333333;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Темний фон, коли isDay === false */
+.weather-card.dark {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+.date {
+  color: #eb6e4b;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.location {
+  margin: 0 0 12px 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.main-temp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.weather-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.temp {
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.summary {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.details {
+  border-left: 2px solid #eb6e4b;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.details-row {
+  display: flex;
+  gap: 20px;
+}

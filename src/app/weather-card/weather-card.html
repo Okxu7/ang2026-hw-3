@@ -1,0 +1,29 @@
+<p>weather-card works!</p>
+<div class="weather-card" [class.dark]="!weather().isDay">
+  <div class="date">
+    {{ weather().dateTime | date: 'MMM d, h:mma' }}
+  </div>
+
+  <h2 class="location">{{ weather().city }}</h2>
+
+  <div class="main-temp">
+    <img
+      class="weather-icon"
+      [src]="weather().imageUrl"
+      [alt]="weather().condition" />
+    <span class="temp">{{ weather().temperature }}°C</span>
+  </div>
+
+  <p class="summary">{{ weather().condition }}</p>
+
+  <div class="details">
+    <div class="details-row">
+      <span>Humidity: {{ weather().humidity }}%</span>
+      <span>UV: {{ weather().uvIndex }}</span>
+    </div>
+    <div class="details-row">
+      <span>Dew point: {{ weather().dewPoint }}°C</span>
+      <span>Visibility: {{ weather().visibility }}km</span>
+    </div>
+  </div>
+</div>

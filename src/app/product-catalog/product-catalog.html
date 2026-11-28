@@ -1,0 +1,82 @@
+<p>product-catalog works!</p>
+<div class="catalog-layout">
+  <!-- Ліва панель фільтрів -->
+  <aside class="sidebar">
+    <div class="filter-section">
+      <h3>Price</h3>
+
+      <label class="range-label">
+        Min: {{ minPrice() }}
+        <input
+          type="range"
+          [min]="0"
+          [max]="absoluteMaxPrice"
+          [value]="minPrice()"
+          (input)="onMinPriceChange($event)" />
+      </label>
+
+      <label class="range-label">
+        Max: {{ maxPrice() }}
+        <input
+          type="range"
+          [min]="0"
+          [max]="absoluteMaxPrice"
+          [value]="maxPrice()"
+          (input)="onMaxPriceChange($event)" />
+      </label>
+    </div>
+
+    <div class="filter-section">
+      <h3>Category</h3>
+
+      @for (category of categories; track category) {
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            [checked]="selectedCategories().includes(category)"
+            (change)="toggleCategory(category, $event)" />
+          <span>{{ category }}</span>
+        </label>
+      }
+    </div>
+  </aside>
+
+  <!-- Права частина: сітка товарів -->
+  <main class="products-grid">
+    @for (product of filteredProducts(); track product.id) {
+      <div class="product-card">
+        <div class="image-wrapper">
+        <img [src]="getImageUrl(product.imageFile)" [alt]="product.name" />
+        </div>
+
+        <h4 class="product-title">{{ product.name }}</h4>
+
+        <!-- <div class="price-block">
+          @if (product.discount && product.discount > 0) {
+            <span class="old-price">{{ product.price }} ₴</span>
+            <span class="new-price">
+              {{ getDiscountedPrice(product.price, product.discount) }} ₴
+            </span>
+          } @else {
+            <span class="price">{{ product.price }} ₴</span>
+          }
+        </div> -->
+
+<div class="price-block">
+  @if (product.hasDiscount) {
+    <span class="old-price">{{ product.price }} ₴</span>
+    <span class="new-price">{{ getFinalPrice(product) }} ₴</span>
+  } @else {
+    <span class="price">{{ product.price }} ₴</span>
+  }
+</div>
+
+
+
+        <button type="button" class="buy-btn">Buy</button>
+      </div>
+    } @empty {
+      <p class="empty-state">Товарів за вибраними фільтрами не знайдено.</p>
+    }
+  </main>
+</div>

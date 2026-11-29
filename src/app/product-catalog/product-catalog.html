@@ -109,14 +109,31 @@
   </aside>
 
   <!-- Права частина: сітка товарів у 3 колонки -->
-  <main class="products-grid">
+  <!-- <main class="products-grid">
     @for (product of filteredProducts(); track product.id) {
       <!-- 🆕 ЗАДАЧА 2: підписалися на подію (addedToCart) -->
-      <app-product-card
+      <!-- <app-product-card
         [product]="product"
         (addedToCart)="onAddToCart($event)" />
     } @empty {
       <p class="empty-state">Товарів за вибраними фільтрами не знайдено.</p>
     }
+  </main> --> 
+
+
+<!-- 🆕 ЗАДАЧА 3: права частина з пошуком зверху та сіткою товарів нижче -->
+  <main class="catalog-content">
+    <app-search-bar (search)="onSearch($event)" />
+
+    <div class="products-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card
+          [product]="product"
+          (addedToCart)="onAddToCart($event)" />
+      } @empty {
+        <p class="empty-state">Товарів за вибраними фільтрами не знайдено.</p>
+      }
+    </div>
   </main>
+
 </div>

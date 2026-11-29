@@ -167,6 +167,8 @@
 import { Component, computed, signal } from '@angular/core';
 import { CATALOG, Category, Product } from '../data/products';
 import { ProductCard } from '../product-card/product-card';
+import { SearchBar } from '../search-bar/search-bar'; // 🆕 ЗАДАЧА 3: імпортуємо SearchBar
+
 
 // 🆕 ЗАДАЧА 2: описали структуру елемента кошика (сам товар + його кількість)
 export interface CartItem {
@@ -176,7 +178,9 @@ export interface CartItem {
 
 @Component({
   selector: 'app-product-catalog',
-  imports: [ProductCard],
+  // imports: [ProductCard],         // 🆕 ЗАДАЧА 1 і 2
+
+  imports: [ProductCard, SearchBar], // 🆕 ЗАДАЧА 3: додали SearchBar у imports
   templateUrl: './product-catalog.html',
   styleUrl: './product-catalog.css',
 })
@@ -188,6 +192,9 @@ export class ProductCatalog {
   absoluteMaxPrice = Math.max(...CATALOG.map((p) => p.price), 0);
   minPrice = signal<number>(0);
   maxPrice = signal<number>(this.absoluteMaxPrice);
+
+  // 🆕 ЗАДАЧА 3: сигнал для збереження тексту з поля пошуку
+  searchQuery = signal<string>('');
 
   // 🆕 ЗАДАЧА 2: сигнал-масив для збереження обраних товарів
   cart = signal<CartItem[]>([]);
@@ -203,13 +210,19 @@ export class ProductCatalog {
     const activeCategories = this.selectedCategories();
     const min = this.minPrice();
     const max = this.maxPrice();
+const query = this.searchQuery().toLowerCase(); // 🆕 ЗАДАЧА 3
+
 
     return this.products().filter((product) => {
       const finalPrice = this.getFinalPrice(product);
       const matchesCategory = activeCategories.includes(product.category);
       const matchesPrice = finalPrice >= min && finalPrice <= max;
 
-      return matchesCategory && matchesPrice;
+      // return matchesCategory && matchesPrice;      // 🆕 ЗАДАЧА 1 і 2
+const matchesSearch = product.name.toLowerCase().includes(query); // 🆕 ЗАДАЧА 3
+
+      return matchesCategory && matchesPrice && matchesSearch; // 🆕 ЗАДАЧА 3
+
     });
   });
 
@@ -233,6 +246,13 @@ export class ProductCatalog {
 
     console.log('Кошик:', this.cart());
   }
+
+// 🆕 ЗАДАЧА 3: обробник події search від SearchBar
+  onSearch(query: string) {
+    this.searchQuery.set(query);
+  }
+
+
 
   toggleCategory(category: Category, event: Event) {
     const isChecked = (event.target as HTMLInputElement).checked;

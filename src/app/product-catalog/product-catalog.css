@@ -60,8 +60,19 @@
 /* -----------Кошик----------------- */
 .cart-list { margin: 0; padding-left: 18px; font-size: 14px; }
 
+/* -------------Поле пошуку---------------------- */
+.catalog-content {
+  flex: 1;
+  padding: 28px;
+}
 
-
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-content: start;
+}
+/* ---------------------------------------------- */
 /* Сітка товарів у 3 колонки */
 /* .products-grid {
   flex: 1;

@@ -13,14 +13,14 @@
 
 
 import { Component } from '@angular/core';
-import { WeatherCard } from './weather-card/weather-card';
-import { CityWeatherList} from './city-weather-list/city-weather-list';  
+// import { WeatherCard } from './weather-card/weather-card';
+// import { CityWeatherList} from './city-weather-list/city-weather-list';  
 import { ProductCatalog } from './product-catalog/product-catalog';
 
 
 @Component({
   selector: 'app-root',
-  imports: [WeatherCard, CityWeatherList, ProductCatalog ],
+  imports: [ ProductCatalog ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

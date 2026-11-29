@@ -1,0 +1,19 @@
+<p>product-card works!</p>
+<div class="product-grid">
+  <div class="image-wrapper">
+    <img [src]="imageUrl()" [alt]="product().name" />
+  </div>
+
+  <h4 class="product-title">{{ product().name }}</h4>
+
+  <div class="price-block">
+    @if (product().hasDiscount) {
+      <span class="old-price">{{ product().price }} ₴</span>
+      <span class="new-price">{{ finalPrice() }} ₴</span>
+    } @else {
+      <span class="price">{{ product().price }} ₴</span>
+    }
+  </div>
+
+  <button type="button" class="buy-btn">Купити</button>
+</div>

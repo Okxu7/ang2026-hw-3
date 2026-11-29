@@ -41,8 +41,24 @@
   font-size: 15px;
 }
 
+
 /* Сітка товарів у 3 колонки */
 .products-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding: 28px;
+  align-content: start;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  color: #666666;
+  font-style: italic;
+}
+/* Сітка товарів у 3 колонки */
+/* .products-grid {
   flex: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -120,4 +136,4 @@
   grid-column: 1 / -1;
   color: #666666;
   font-style: italic;
-}
+} */

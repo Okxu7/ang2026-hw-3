@@ -57,6 +57,11 @@
   color: #666666;
   font-style: italic;
 }
+/* -----------Кошик----------------- */
+.cart-list { margin: 0; padding-left: 18px; font-size: 14px; }
+
+
+
 /* Сітка товарів у 3 колонки */
 /* .products-grid {
   flex: 1;

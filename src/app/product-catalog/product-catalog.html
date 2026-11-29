@@ -1,3 +1,59 @@
+<p>product-catalog</p>
+
+<!-- <div class="catalog-layout">
+  <!-- Ліва панель фільтрів -->
+  <!-- <aside class="sidebar">
+    <div class="filter-section">
+      <h3>Price</h3>
+
+      <label class="range-label">
+        Min: {{ minPrice() }} ₴
+        <input
+          type="range"
+          [min]="0"
+          [max]="absoluteMaxPrice"
+          [value]="minPrice()"
+          (input)="onMinPriceChange($event)" />
+      </label>
+
+      <label class="range-label">
+        Max: {{ maxPrice() }} ₴
+        <input
+          type="range"
+          [min]="0"
+          [max]="absoluteMaxPrice"
+          [value]="maxPrice()"
+          (input)="onMaxPriceChange($event)" />
+      </label>
+    </div>
+
+    <div class="filter-section">
+      <h3>Category</h3>
+
+      @for (category of categories; track category) {
+        <label class="checkbox-label">
+          <input
+            type="checkbox"
+            [checked]="selectedCategories().includes(category)"
+            (change)="toggleCategory(category, $event)" />
+          <span>{{ category }}</span>
+        </label>
+      }
+    </div>
+  </aside> -->
+
+  <!-- Права частина: сітка товарів у 3 колонки -->
+  <!-- <main class="products-grid">
+    @for (product of filteredProducts(); track product.id) {
+      <app-product-card [product]="product" />
+    } @empty {
+      <p class="empty-state">Товарів за вибраними фільтрами не знайдено.</p>
+    }
+  </main>
+</div> --> 
+
+
+
 <div class="catalog-layout">
   <!-- Ліва панель фільтрів -->
   <aside class="sidebar">
@@ -38,12 +94,27 @@
         </label>
       }
     </div>
+
+    <!-- 🆕 ЗАДАЧА 2: виведення кошика з кількістю прямо в сайдбарі -->
+    @if (cart().length > 0) {
+      <div class="filter-section">
+        <h3>Кошик</h3>
+        <ul class="cart-list">
+          @for (item of cart(); track item.product.id) {
+            <li>{{ item.product.name }} — <strong>{{ item.quantity }} шт.</strong></li>
+          }
+        </ul>
+      </div>
+    }
   </aside>
 
   <!-- Права частина: сітка товарів у 3 колонки -->
   <main class="products-grid">
     @for (product of filteredProducts(); track product.id) {
-      <app-product-card [product]="product" />
+      <!-- 🆕 ЗАДАЧА 2: підписалися на подію (addedToCart) -->
+      <app-product-card
+        [product]="product"
+        (addedToCart)="onAddToCart($event)" />
     } @empty {
       <p class="empty-state">Товарів за вибраними фільтрами не знайдено.</p>
     }
